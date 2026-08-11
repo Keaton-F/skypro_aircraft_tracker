@@ -1,30 +1,45 @@
-from src.models import Aeroplane, Country
+from src.api import NominatimClient, OpenSkyClient
 
 
 def main() -> None:
-    """Проверяет создание объектов моделей проекта"""
+    """Проверяет работу клиентов Nominatim и OpenSky"""
 
-    poland = Country(
-        name="Poland",
-        lamin=49.00,
-        lamax=54.83,
-        lomin=14.12,
-        lomax=24.15,
-    )
+    print("=" * 60)
+    print("ПРОВЕРКА API КЛИЕНТОВ")
+    print("=" * 60)
 
-    plane = Aeroplane(
-        icao24="3C1234",
-        callsign="DLH123",
-        origin_country="Germany",
-        velocity=230.5,
-        country_id=1,
-    )
+    nominatim = NominatimClient()
 
-    print("=== Проверка модели Country ===")
-    print(poland)
+    print("\n[1] Получаем координаты Франции...")
+    bounds = nominatim.get_country_bounds("France")
 
-    print("\n=== Проверка модели Aeroplane ===")
-    print(plane)
+    if bounds is None:
+        print("Не удалось получить координаты")
+        return
+
+    print("Координаты получены:")
+    print(bounds)
+
+    opensky = OpenSkyClient()
+
+    print("\n[2] Получаем самолёты в воздушном пространстве Франции...")
+
+    aeroplanes = opensky.get_aeroplanes_in_bounds(bounds)
+
+    print(f"Получено самолётов: {len(aeroplanes)}")
+
+    if aeroplanes:
+        print("\nПервые 5 самолётов:")
+
+        for plane in aeroplanes[:5]:
+            print(
+                f"  • {plane['icao24']} | "
+                f"{plane['callsign']} | "
+                f"{plane['origin_country']} | "
+                f"{plane['velocity']} м/с"
+            )
+    else:
+        print("Самолёты не обнаружены")
 
 
 if __name__ == "__main__":
