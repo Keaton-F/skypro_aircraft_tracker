@@ -1,0 +1,43 @@
+[tool.poetry]
+name = "skypro-aircraft-tracker"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+requests = "^2.34.2"
+psycopg2-binary = "^2.9.12"
+python-dotenv = "^1.2.2"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.1.1"
+pytest-cov = "^7.1.0"
+black = "^26.5.1"
+isort = "^8.0.1"
+flake8 = "^7.3.0"
+mypy = "^2.3.0"
+types-requests = "^2.33.0.20260712"
+types-psycopg2 = "^2.9.21.20260724"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 119
+target-version = ["py313"]
+
+[tool.isort]
+profile = "black"
+line_length = 119
+
+[tool.mypy]
+python_version = "3.13"
+disallow_untyped_defs = true
+warn_return_any = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
