@@ -7,7 +7,7 @@ from src.api import NominatimClient, OpenSkyClient
 
 @patch("src.api.requests.get")
 def test_get_country_bounds(mock_get: Mock) -> None:
-    """Проверяет корректное преобразование bounding box страны."""
+    """Проверяет корректное преобразование bounding box страны"""
     mock_response = Mock()
     mock_response.json.return_value = [
         {
@@ -38,7 +38,7 @@ def test_get_country_bounds(mock_get: Mock) -> None:
 def test_get_country_bounds_returns_none_when_country_not_found(
     mock_get: Mock,
 ) -> None:
-    """Проверяет обработку ситуации, когда страна не найдена."""
+    """Проверяет обработку ситуации, когда страна не найдена"""
     mock_response = Mock()
     mock_response.json.return_value = []
     mock_response.raise_for_status.return_value = None
@@ -61,7 +61,7 @@ def test_get_country_bounds_handles_request_error(mock_get: Mock) -> None:
 
 @patch("src.api.requests.get")
 def test_get_aeroplanes_in_bounds(mock_get: Mock) -> None:
-    """Проверяет преобразование ответа OpenSky в список самолетов."""
+    """Проверяет преобразование ответа OpenSky в список самолетов"""
     mock_response = Mock()
     mock_response.json.return_value = {
         "states": [
@@ -107,7 +107,7 @@ def test_get_aeroplanes_in_bounds(mock_get: Mock) -> None:
 def test_get_aeroplanes_returns_empty_list_when_no_states(
     mock_get: Mock,
 ) -> None:
-    """Проверяет обработку ответа OpenSky без самолетов."""
+    """Проверяет обработку ответа OpenSky без самолетов"""
     mock_response = Mock()
     mock_response.json.return_value = {"states": None}
     mock_response.raise_for_status.return_value = None
@@ -129,7 +129,7 @@ def test_get_aeroplanes_returns_empty_list_when_no_states(
 
 @patch("src.api.requests.get")
 def test_get_aeroplanes_handles_request_error(mock_get: Mock) -> None:
-    """Проверяет обработку ошибки запроса к OpenSky."""
+    """Проверяет обработку ошибки запроса к OpenSky"""
     mock_get.side_effect = requests.RequestException
 
     client = OpenSkyClient()
@@ -149,7 +149,7 @@ def test_get_aeroplanes_handles_request_error(mock_get: Mock) -> None:
 def test_get_country_bounds_returns_none_for_invalid_bounding_box(
     mock_get: Mock,
 ) -> None:
-    """Проверяет обработку некорректного bounding box."""
+    """Проверяет обработку некорректного bounding box"""
     mock_response = Mock()
     mock_response.json.return_value = [
         {
@@ -167,7 +167,7 @@ def test_get_country_bounds_returns_none_for_invalid_bounding_box(
 
 @patch("src.api.requests.get")
 def test_get_aeroplanes_skips_invalid_state(mock_get: Mock) -> None:
-    """Проверяет пропуск некорректной записи воздушного судна."""
+    """Проверяет пропуск некорректной записи воздушного судна"""
     mock_response = Mock()
     mock_response.json.return_value = {
         "states": [
