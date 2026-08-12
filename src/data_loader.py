@@ -76,12 +76,10 @@ class DataLoader:
                 cursor.execute("TRUNCATE TABLE aeroplanes;")
                 conn.commit()
 
-                cursor.execute(
-                    """
+                cursor.execute("""
                     SELECT id, name, lamin, lamax, lomin, lomax
                     FROM countries;
-                    """
-                )
+                    """)
 
                 countries = cursor.fetchall()
 

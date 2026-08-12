@@ -145,6 +145,7 @@ def test_get_aeroplanes_handles_request_error(mock_get: Mock) -> None:
 
     assert result == []
 
+
 @patch("src.api.requests.get")
 def test_get_country_bounds_returns_none_for_invalid_bounding_box(
     mock_get: Mock,

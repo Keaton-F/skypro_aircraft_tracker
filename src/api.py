@@ -17,7 +17,7 @@ class NominatimClient:
 
     def get_country_bounds(self, country_name: str) -> dict[str, float] | None:
         """Возвращает bounding box страны или None, если страна не найдена"""
-        params = {
+        params: dict[str, str | int] = {
             "country": country_name,
             "format": "json",
             "limit": 1,

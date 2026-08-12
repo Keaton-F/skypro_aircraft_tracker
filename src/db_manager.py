@@ -15,8 +15,7 @@ class DBManager:
     ) -> list[tuple[str, int]]:
         """Возвращает список стран и количество самолетов в их воздушном пространстве"""
         with self.conn.cursor() as cursor:
-            cursor.execute(
-                """
+            cursor.execute("""
                 SELECT
                     c.name,
                     COUNT(a.icao24)
@@ -25,8 +24,7 @@ class DBManager:
                     ON a.country_id = c.id
                 GROUP BY c.id, c.name
                 ORDER BY c.name;
-                """
-            )
+                """)
             return cursor.fetchall()
 
     def get_all_aeroplanes(
@@ -34,8 +32,7 @@ class DBManager:
     ) -> list[tuple[Any, ...]]:
         """Возвращает список всех воздушных судов"""
         with self.conn.cursor() as cursor:
-            cursor.execute(
-                """
+            cursor.execute("""
                 SELECT
                     icao24,
                     callsign,
@@ -44,20 +41,17 @@ class DBManager:
                     country_id
                 FROM aeroplanes
                 ORDER BY icao24;
-                """
-            )
+                """)
             return cursor.fetchall()
 
     def get_avg_speed(self) -> float | None:
         """Возвращает среднюю скорость всех воздушных судов"""
         with self.conn.cursor() as cursor:
-            cursor.execute(
-                """
+            cursor.execute("""
                 SELECT AVG(velocity)
                 FROM aeroplanes
                 WHERE velocity IS NOT NULL;
-                """
-            )
+                """)
             result = cursor.fetchone()
 
         if result is None or result[0] is None:
@@ -70,8 +64,7 @@ class DBManager:
     ) -> list[tuple[Any, ...]]:
         """Возвращает воздушные суда со скоростью выше средней"""
         with self.conn.cursor() as cursor:
-            cursor.execute(
-                """
+            cursor.execute("""
                 SELECT
                     icao24,
                     callsign,
@@ -85,8 +78,7 @@ class DBManager:
                     WHERE velocity IS NOT NULL
                 )
                 ORDER BY velocity DESC;
-                """
-            )
+                """)
             return cursor.fetchall()
 
     def get_aeroplanes_with_keyword(
