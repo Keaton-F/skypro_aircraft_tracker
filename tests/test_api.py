@@ -51,7 +51,7 @@ def test_get_country_bounds_returns_none_when_country_not_found(
 
 @patch("src.api.requests.get")
 def test_get_country_bounds_handles_request_error(mock_get: Mock) -> None:
-    """Проверяет обработку ошибки HTTP-запроса."""
+    """Проверяет обработку ошибки HTTP-запроса"""
     mock_get.side_effect = requests.RequestException
 
     client = NominatimClient()

@@ -1,15 +1,25 @@
 from dotenv import load_dotenv
 
+from src.data_loader import DataLoader
 from src.database import create_tables
 
 
 def main() -> None:
-    """Запускает создание таблиц базы данных"""
+    """Проверяет загрузку данных через DataLoader"""
     load_dotenv()
 
-    print("Подключение к базе данных...")
+    print("Создание таблиц...")
     create_tables()
-    print("Таблицы успешно созданы.")
+
+    loader = DataLoader()
+
+    print("Загрузка стран...")
+    loader.load_countries()
+
+    print("Загрузка самолётов...")
+    loader.load_aeroplanes()
+
+    print("Готово!")
 
 
 if __name__ == "__main__":
